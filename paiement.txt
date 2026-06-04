@@ -1,0 +1,96 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user'])) {
+    header("Location: index.html");
+    exit();
+}
+
+$id = $_GET['id'];
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Paiement</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#dceeff,#f5f9ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:350px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    animation:pop 0.5s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(0.8);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+h2{
+    color:#1d6fff;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.pay{
+    background:#1d6fff;
+    color:white;
+}
+
+.pay:hover{
+    background:#0056d6;
+}
+
+.cash{
+    background:#f1f3f7;
+}
+
+.cash:hover{
+    background:#ddd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>💳 Paiement</h2>
+
+<p>Choisissez méthode de paiement</p>
+
+<form action="process_payment.php" method="POST">
+    <input type="hidden" name="id" value="<?php echo $id; ?>">
+
+    <button class="pay" name="method" value="online">💳 Paiement en ligne</button>
+
+    <button class="cash" name="method" value="cash">💵 Paiement sur place</button>
+</form>
+
+</div>
+
+</body>
+</html>

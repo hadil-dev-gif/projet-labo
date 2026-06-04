@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login & Register</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#dff3ff,#ffffff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* animation background bubbles */
+body::before{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:#4da3ff33;
+    border-radius:50%;
+    top:10%;
+    left:10%;
+    animation: float 6s infinite ease-in-out;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:#4da3ff22;
+    border-radius:50%;
+    bottom:10%;
+    right:10%;
+    animation: float 8s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0px);}
+    50%{transform:translateY(-20px);}
+}
+
+.container{
+    width:850px;
+    display:flex;
+    gap:20px;
+    z-index:1;
+}
+
+/* card */
+.card{
+    flex:1;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+/* title */
+h2{
+    text-align:center;
+    color:#1f6feb;
+    margin-bottom:20px;
+}
+
+/* inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #cfe8ff;
+    border-radius:10px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#1f6feb;
+    box-shadow:0 0 8px #1f6feb33;
+}
+
+/* button */
+button{
+    width:100%;
+    padding:12px;
+    background:linear-gradient(90deg,#1f6feb,#4da3ff);
+    border:none;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+    box-shadow:0 10px 20px rgba(31,111,235,0.3);
+}
+
+/* small text */
+p{
+    text-align:center;
+    margin-top:10px;
+    color:#666;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- REGISTER -->
+    <div class="card">
+        <h2>Create Account</h2>
+
+        <form action="register.php" method="POST">
+            <input type="text" name="full_name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="text" name="phone" placeholder="Phone (optional)">
+            <button type="submit">Register</button>
+        </form>
+
+        <p>Join us and start your journey</p>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="card">
+        <h2>Welcome Back</h2>
+
+        <form action="Login.php" method="POST">
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+        <p>Login to your account</p>
+    </div>
+
+</div>
+
+</body>
+</html>
